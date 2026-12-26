@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bewvlguqhdf18"]
+
+[ext_resource type="Script" uid="uid://bv7diexsha3bf" path="res://scripts/heal.gd" id="1_8vb04"]
+[ext_resource type="Texture2D" uid="uid://dlu2tofasjlul" path="res://sprites/life_sprite.png" id="1_iej0i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v53nb"]
+size = Vector2(64, 64)
+
+[node name="Heal" type="Node2D" unique_id=235647744]
+script = ExtResource("1_8vb04")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1533687508]
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=633094565]
+texture = ExtResource("1_iej0i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1484756410]
+shape = SubResource("RectangleShape2D_v53nb")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

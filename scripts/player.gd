@@ -1,11 +1,12 @@
 extends CharacterBody2D
 
-signal died
+signal lost_life
 
 const SPEED = 250.0
 const GRAVITY = 1500.0
-const FLAP_STRENGTH = -500.0
+const FLAP_STRENGTH = -500.0 #Flapping sleight XD
 
+var invincibility_frames = 0.0
 var started = false
 var alive = true
 
@@ -22,8 +23,5 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 	$Sprite2D.rotation = clampf(velocity.y / 1000.0, -0.5, 0.8)
-	if get_slide_collision_count() > 0:
-		die()
-func die() -> void:
-	alive = false
-	died.emit()
+	if get_slide_collision_count() > 0 and invincibility_frames == 0:
+		lost_life.emit()
