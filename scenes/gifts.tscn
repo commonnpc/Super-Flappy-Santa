@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cx8j5dtg382ll"]
+
+[ext_resource type="Texture2D" uid="uid://dfh0pimdl8rbw" path="res://sprites/gift_sprite.png" id="1_8lp1e"]
+[ext_resource type="Script" uid="uid://ca4erb2b1quid" path="res://scripts/gifts.gd" id="1_mt2u2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ohdpi"]
+size = Vector2(59, 48)
+
+[node name="Gifts" type="Node2D" unique_id=363320025]
+script = ExtResource("1_mt2u2")
+
+[node name="NormalGift" type="Area2D" parent="." unique_id=431322126]
+
+[node name="Sprite2D" type="Sprite2D" parent="NormalGift" unique_id=968539477]
+texture = ExtResource("1_8lp1e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NormalGift" unique_id=893818855]
+position = Vector2(-0.5, 6)
+shape = SubResource("RectangleShape2D_ohdpi")
+
+[connection signal="body_entered" from="NormalGift" to="." method="_on_normal_gift_body_entered"]
