@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://cc7pqhg7gktlt"]
+
+[ext_resource type="Script" uid="uid://cngnegql2g0kb" path="res://scripts/pipes.gd" id="1_3ahhd"]
+[ext_resource type="Texture2D" uid="uid://duf4ysxai1y4r" path="res://sprites/pipe-sprite.png" id="2_prsvi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ay0uh"]
+size = Vector2(64, 400)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v53nb"]
+size = Vector2(10, 200)
+
+[node name="Pipes" type="Node2D" unique_id=378831951]
+script = ExtResource("1_3ahhd")
+
+[node name="TopPipe" type="StaticBody2D" parent="." unique_id=586467743]
+position = Vector2(0, -310)
+
+[node name="Sprite2D" type="Sprite2D" parent="TopPipe" unique_id=864771245]
+texture = ExtResource("2_prsvi")
+flip_h = true
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopPipe" unique_id=171309826]
+shape = SubResource("RectangleShape2D_ay0uh")
+
+[node name="Bottompipe" type="StaticBody2D" parent="." unique_id=1414597647]
+position = Vector2(0, 310)
+
+[node name="Sprite2D" type="Sprite2D" parent="Bottompipe" unique_id=66743122]
+texture = ExtResource("2_prsvi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottompipe" unique_id=1183690253]
+shape = SubResource("RectangleShape2D_ay0uh")
+
+[node name="ScoreZone" type="Area2D" parent="." unique_id=1135373121]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreZone" unique_id=449462879]
+shape = SubResource("RectangleShape2D_v53nb")
+
+[connection signal="body_entered" from="ScoreZone" to="." method="_on_score_zone_body_entered"]
